@@ -2,6 +2,8 @@
 #include "__log.h"
 #include "__binIO.h"
 #include "string.h"
+#include "__dtype.h"
+
 
 int main(int argc,char** agrv){
     // printf("Hellow world\n");
@@ -24,5 +26,6 @@ int main(int argc,char** agrv){
     for(int i=0;i<cFileLen;i++){
         LOG_DEBUG(READ_DATA,"c[%d]=0x%04x",i,c[i]);
     }
+    testMemWr();
     return 0;
 }

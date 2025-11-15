@@ -10,5 +10,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include_directories(${PROJECT_SOURCE_DIR}/inc)
 
 # 添加源文件
-file(GLOB SOURCES "src/*.cpp")
-add_executable(MAIN "${PROJECT_SOURCE_DIR}/src/main.c") 
+# add_executable(MAIN "${PROJECT_SOURCE_DIR}/src/main.c") 
+add_executable(MAIN) 
+file(GLOB SOURCES "${PROJECT_SOURCE_DIR}/src/*.c")
+target_sources(MAIN PUBLIC ${SOURCES})

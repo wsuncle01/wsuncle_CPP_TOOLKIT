@@ -1,5 +1,5 @@
-#ifndef __LOG__
-#define __LOG__
+#ifndef __LOG_H__
+#define __LOG_H__
 
 #include "stdio.h"
 #include "string.h"
@@ -11,9 +11,9 @@
 #define DEBUG 4
 #define VERBOSE 5
 
-int __SCREEN_LOG_LEVEL = 0;
-int __FILE_LOG_LEVEL = 0;
-char __FILE_LOG_PATH[100];
+extern int __SCREEN_LOG_LEVEL;
+extern int __FILE_LOG_LEVEL;
+extern char __FILE_LOG_PATH[100];
 
 #define SCREEN_LOG(level,format,...) \
     do{\
@@ -46,34 +46,8 @@ char __FILE_LOG_PATH[100];
 #define LOG_DEBUG(logName,format,...) FILE_LOG(DEBUG,logName,format,##__VA_ARGS__);SCREEN_LOG(DEBUG,format,##__VA_ARGS__);
 #define LOG_VERBOSE(logName,format,...) FILE_LOG(VERBOSE,logName,format,##__VA_ARGS__);SCREEN_LOG(VERBOSE,format,##__VA_ARGS__);
 
-void setLogPath(const char* path){
-    strcpy(__FILE_LOG_PATH,path);
-}
+void setLogPath(const char* path);
 
-void ClearLog(){
-    DIR *LogFolder = opendir(__FILE_LOG_PATH);
-    struct dirent *next_file;
-    char filepath[256];
-
-    while ( (next_file = readdir(LogFolder)) != NULL )
-    {
-        // skip "." and ".." entries
-        if (strcmp(next_file->d_name, ".")==0 || strcmp(next_file->d_name, "..")==0)
-            continue;
-
-        // build the path for each file in the folder
-        const char *fileName = next_file->d_name;
-        int FileNameLen = strlen(fileName);
-        if(FileNameLen >= 5){
-            const char *suffix = fileName + (FileNameLen - 5);
-            if(strcmp(suffix,".dump") == 0){
-                sprintf(filepath,"%s/%s",__FILE_LOG_PATH,fileName);
-                remove(filepath);
-                LOG_VERBOSE(LOG,"remove %s",filepath);
-            }
-        }
-    }
-    closedir(LogFolder);
-}
+void ClearLog();
 
 #endif //__LOG__

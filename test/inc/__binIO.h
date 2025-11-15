@@ -1,5 +1,5 @@
-#ifndef __BIN_IO__
-#define __BIN_IO__
+#ifndef __BIN_IO_H__
+#define __BIN_IO_H__
 #include "stdio.h"
 #include "stdlib.h"
 
@@ -23,14 +23,12 @@
     }while(0);
 
 #define WRITE_BIN(data,FileLen,dtype,filePath) \
-    __write_bin((char*)&data,FileLen*sizeof(dtype),filePath);
-
-void __write_bin(char *data,long binFileLen,const char* filePath){
-    FILE* __binfile;
-    __binfile = fopen(filePath,"wb");
-    if(!__binfile) return;
-    fwrite(data,sizeof(char),binFileLen,__binfile);
-    fclose(__binfile);
-}
+    do{\
+        FILE* __binfile;\
+        __binfile = fopen(filePath,"wb");\
+        if(!__binfile) break;\
+        fwrite((char*)&data,sizeof(char),FileLen*sizeof(dtype),__binfile);\
+        fclose(__binfile);\
+    }while(0);
 
 #endif //__BIN_IO__
