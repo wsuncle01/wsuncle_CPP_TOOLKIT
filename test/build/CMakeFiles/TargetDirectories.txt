@@ -1,3 +1,0 @@
-/Users/huangzhe/Documents/cpp/test/build/CMakeFiles/MAIN.dir
-/Users/huangzhe/Documents/cpp/test/build/CMakeFiles/edit_cache.dir
-/Users/huangzhe/Documents/cpp/test/build/CMakeFiles/rebuild_cache.dir
