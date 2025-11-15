@@ -1,5 +1,6 @@
 #include "stdio.h"
 #include "__log.h"
+#include "string.h"
 
 int main(int argc,char** agrv){
     // printf("Hellow world\n");
@@ -8,5 +9,8 @@ int main(int argc,char** agrv){
     setLogPath(agrv[1]);
     ClearLog();
     LOG_INFO(MAIN,"Hello World!");
+    char * pch;
+    pch=strrchr(__FILE__,'/') + 1;
+    LOG_INFO(MAIN,"%s",pch);
     return 0;
 }

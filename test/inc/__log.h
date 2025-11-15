@@ -18,7 +18,9 @@ char __FILE_LOG_PATH[100];
 #define SCREEN_LOG(level,format,...) \
     do{\
         if(level <= __SCREEN_LOG_LEVEL){\
-            printf("[%s]<%s>::%d::(%s) " format "\n",#level,__FILE__,__LINE__,__FUNCTION__,##__VA_ARGS__);\
+            char* fileName;\
+            fileName=strrchr(__FILE__,'/') + 1;\
+            printf("[%s]<%s>::%d::(%s) " format "\n",#level,fileName,__LINE__,__FUNCTION__,##__VA_ARGS__);\
         }\
     }while(0);
 
@@ -36,7 +38,9 @@ char __FILE_LOG_PATH[100];
             char filePath[100];\
             sprintf(filePath,"%s/%s.dump",__FILE_LOG_PATH,#logName);\
             file = fopen(filePath,"a");\
-            fprintf(file,"[%s]<%s>::%d::(%s) " format "\n",#level,__FILE__,__LINE__,__FUNCTION__,##__VA_ARGS__);\
+            char* fileName;\
+            fileName=strrchr(__FILE__,'/') + 1;\
+            fprintf(file,"[%s]<%s>::%d::(%s) " format "\n",#level,fileName,__LINE__,__FUNCTION__,##__VA_ARGS__);\
             fclose(file);\
         }\
     }while(0);
@@ -70,8 +74,8 @@ void ClearLog(){
             const char *suffix = fileName + (FileNameLen - 5);
             if(strcmp(suffix,".dump") == 0){
                 sprintf(filepath,"%s/%s",__FILE_LOG_PATH,fileName);
-                LOG_INFO(LOG,"%s",filepath);
                 remove(filepath);
+                LOG_INFO(LOG,"%s",filepath);
             }
         }
     }
