@@ -24,12 +24,6 @@ char __FILE_LOG_PATH[100];
         }\
     }while(0);
 
-// #define SCREEN_LOG_NONE(format,...) SCREEN_LOG(NONE,format,##__VA_ARGS__);
-// #define SCREEN_LOG_ERROR(format,...) SCREEN_LOG(ERROR,format,##__VA_ARGS__);
-// #define SCREEN_LOG_WARNING(format,...) SCREEN_LOG(WARNING,format,##__VA_ARGS__);
-// #define SCREEN_LOG_INFO(format,...) SCREEN_LOG(INFO,format,##__VA_ARGS__);
-// #define SCREEN_LOG_DEBUG(format,...) SCREEN_LOG(DEBUG,format,##__VA_ARGS__);
-// #define SCREEN_LOG_VERBOSE(format,...) SCREEN_LOG(VERBOSE,format,##__VA_ARGS__);
 
 #define FILE_LOG(level,logName,format,...) \
     do{\
@@ -75,7 +69,7 @@ void ClearLog(){
             if(strcmp(suffix,".dump") == 0){
                 sprintf(filepath,"%s/%s",__FILE_LOG_PATH,fileName);
                 remove(filepath);
-                LOG_INFO(LOG,"%s",filepath);
+                LOG_VERBOSE(LOG,"remove %s",filepath);
             }
         }
     }
