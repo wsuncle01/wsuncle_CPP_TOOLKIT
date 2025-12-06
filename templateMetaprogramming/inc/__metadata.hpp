@@ -43,21 +43,21 @@ namespace MetaList{
     struct getFront{};
     template <typename T,typename ...Ts>
     struct getFront<Data<T,Ts...>>{
-        using front = T;
+        using type = T;
     };
     
     template <typename T>
     struct popFront{};
     template <typename T, typename ...Ts>
     struct popFront<Data<T,Ts...>>{
-        using poped = Data<Ts...>;
+        using type = Data<Ts...>;
     };
 
     template <typename Tl,typename T>
     struct pushFront{};
     template <typename ...Ts,typename T>
     struct pushFront<Data<Ts...>,T>{
-        using pushed = Data<T,Ts...>;
+        using type = Data<T,Ts...>;
     };
 
     template <typename T>
@@ -66,7 +66,32 @@ namespace MetaList{
     struct getBack<Data<T,Ts...>>:getBack<Data<Ts...>>{};
     template <typename T>
     struct getBack<Data<T>>{
-        using back = T;
+        using type = T;
+    };
+
+    template <typename Tl>
+    struct popBack{};
+    template <typename T,typename ...Ts>
+    struct popBack<Data<T,Ts...>>:pushFront<typename popBack<Data<Ts...>>::type,T>{};
+    template <typename T>
+    struct popBack<Data<T>>{
+        using type = Data<>;
+    };
+
+    template <typename Tl, typename T>
+    struct pushBack{};
+    template <typename ...Ts, typename T>
+    struct pushBack<Data<Ts...>,T>{
+        using type = Data<Ts...,T>;
+    };
+
+    template <typename T>
+    struct reverse{};
+    template <typename T,typename ...Ts>
+    struct reverse<Data<T,Ts...>>:pushBack<typename reverse<Data<Ts...>>::type,T>{};
+    template <>
+    struct reverse<Data<>>{
+        using type = Data<>;
     };
 };
 
